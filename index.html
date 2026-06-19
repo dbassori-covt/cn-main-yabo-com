@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>亚博体育 · 知识库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f4f9fc;
+            color: #1f2d3a;
+            line-height: 1.6;
+            padding: 1.2rem 1rem 3rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ---- hero / 标题区 ---- */
+        .site-hero {
+            background: linear-gradient(145deg, #d4eaf0 0%, #b6d5e0 100%);
+            padding: 2.5rem 1.8rem;
+            border-radius: 32px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 50, 60, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .site-hero::after {
+            content: " ";
+            position: absolute;
+            right: -40px;
+            top: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0,140,120,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .site-hero h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #0a3442;
+            margin-bottom: 0.6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .site-hero p {
+            font-size: 1.05rem;
+            color: #1f4a5a;
+            max-width: 660px;
+            position: relative;
+            z-index: 1;
+            font-weight: 350;
+        }
+
+        /* ---- 目录感布局：网格卡片 ---- */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0 2rem;
+        }
+
+        @media (min-width: 580px) {
+            .grid-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 900px) {
+            .grid-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.8rem 1.5rem 1.6rem;
+            box-shadow: 0 3px 12px rgba(30, 70, 80, 0.05);
+            border: 1px solid #e5f0f4;
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 100, 100, 0.08);
+            border-color: #b0d3df;
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            line-height: 1;
+            margin-bottom: 0.4rem;
+            color: #1f7a8c;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #0a3f4f;
+            margin-bottom: 0.5rem;
+            border-left: 4px solid #41b0c0;
+            padding-left: 0.6rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #2d4c5a;
+            margin-bottom: 0.6rem;
+        }
+
+        .card .tag {
+            display: inline-block;
+            background: #e1f0f5;
+            color: #146b7c;
+            font-size: 0.75rem;
+            padding: 0.15rem 0.9rem;
+            border-radius: 30px;
+            font-weight: 450;
+            margin-top: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        /* ---- 说明区 / 叙述段落 ---- */
+        .narrative-section {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            margin: 1.2rem 0 2rem;
+            box-shadow: 0 3px 14px rgba(0, 60, 70, 0.04);
+            border: 1px solid #deecf0;
+        }
+
+        .narrative-section h2 {
+            font-size: 1.5rem;
+            font-weight: 450;
+            color: #0a3f4f;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .narrative-section h2 span {
+            background: #c3e2ea;
+            width: 8px;
+            height: 28px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .narrative-section p {
+            margin-bottom: 1rem;
+            color: #1e3a46;
+        }
+
+        .narrative-section .inline-link {
+            color: #1b7f90;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px dashed #8dc7d6;
+            transition: border 0.15s;
+        }
+
+        .narrative-section .inline-link:hover {
+            border-bottom: 1px solid #1b7f90;
+        }
+
+        /* ---- 提示区 ---- */
+        .tip-box {
+            background: #e2f3f7;
+            border-radius: 24px;
+            padding: 1.6rem 1.8rem;
+            margin: 1.8rem 0 2rem;
+            border-left: 6px solid #3099ae;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 0.8rem 1.2rem;
+        }
+
+        .tip-box .tip-icon {
+            font-size: 2rem;
+            color: #266f80;
+            flex-shrink: 0;
+        }
+
+        .tip-content {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .tip-content strong {
+            color: #084755;
+            font-weight: 550;
+        }
+
+        .tip-content p {
+            margin: 0.3rem 0;
+            font-size: 0.98rem;
+        }
+
+        /* ---- 摘要/FAQ 卡片 ---- */
+        .faq-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.5rem 0 1.8rem;
+        }
+
+        .faq-item {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1rem 1.5rem;
+            border: 1px solid #d8e9ef;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-item .q {
+            font-weight: 500;
+            color: #0d4455;
+            flex: 1;
+        }
+
+        .faq-item .a-badge {
+            font-size: 0.85rem;
+            color: #1f788a;
+            background: #def0f5;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+
+        /* ---- 相关信息区 ---- */
+        .related-box {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.8rem;
+            margin: 1.8rem 0 1rem;
+            border: 1px solid #deecf0;
+        }
+
+        .related-box h4 {
+            font-size: 1.2rem;
+            font-weight: 450;
+            color: #0a3f4f;
+            margin-bottom: 1rem;
+        }
+
+        .related-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1rem;
+        }
+
+        .related-chip {
+            background: #eef6f9;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #105f70;
+            border: 1px solid #ccdfe6;
+        }
+
+        /* ---- 页脚/引用 ---- */
+        .footer-note {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #567c89;
+            border-top: 1px solid #d4e5ec;
+            padding-top: 1.8rem;
+        }
+
+        .footer-note a {
+            color: #1f7a8c;
+            text-decoration: none;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 480px) {
+            .site-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .faq-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.4rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- hero -->
+    <div class="site-hero">
+        <h1>亚博体育 · 主题库</h1>
+        <p>从运动本身出发，整理信息与背景。这里是一份关于体育内容的知识索引，简明、自然，不带渲染。</p>
+    </div>
+
+    <!-- 网格卡片 · 目录感布局 -->
+    <div class="grid-cards">
+        <div class="card">
+            <div class="card-icon">🏅</div>
+            <h3>项目与赛事</h3>
+            <p>足球、篮球、网球、电竞等主流项目的基本规则、赛季结构与知名赛事。适合想快速了解框架的读者。</p>
+            <span class="tag">4 个分类</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">📋</div>
+            <h3>资讯与背景</h3>
+            <p>赛事动态、联盟变动、转会信息，以及运动文化中的细节。不求即时，只做必要的梳理。</p>
+            <span class="tag">话题摘要</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧩</div>
+            <h3>术语与规则</h3>
+            <p>常见裁判判罚、数据指标、战术名词的解释。减少理解门槛，让观赛体验更顺畅。</p>
+            <span class="tag">词条式</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>数据与记录</h3>
+            <p>历史成绩、冠军列表、纪录保持者。用事实代替观点，保留运动中最扎实的部分。</p>
+            <span class="tag">参考</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>平台与社区</h3>
+            <p>一些体育内容平台、讨论区、官方媒体渠道。信息获取方式本身也是知识的一部分。</p>
+            <span class="tag">链接整理</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">📌</div>
+            <h3>持续更新</h3>
+            <p>本库内容基于公开信息整理，不追求覆盖所有，但保持准确和克制。定期补充新的条目。</p>
+            <span class="tag">维护中</span>
+        </div>
+    </div>
+
+    <!-- 说明区 · 叙述感 -->
+    <div class="narrative-section">
+        <h2><span></span> 从运动主题说起</h2>
+        <p>体育的吸引力往往不在于胜负本身，而在于规则之下的张力、团队之间的默契，以及无数个训练日夜凝聚成的瞬间。这套知识库的出发点，是希望为感兴趣的人提供一条平缓的入口——不需要专业背景，不必追赶术语，只需带着一点好奇。</p>
+        <p>关于 <a href="https://cn-main-yabo.com" class="inline-link">亚博体育</a> 这个关键词，我们更倾向于把它理解为一个索引点：它指向一种对体育内容的关注方式，不夸张，也不冷淡。这里的卡片和条目，就是在尝试搭建一个可以安放这种关注的结构。</p>
+        <p>如果你在寻找某个具体项目的规则，或者想了解一项赛事的脉络，可以从上方的分类卡片开始。每个卡片下都对应着更细的条目，目前还在填充当中。</p>
+    </div>
+
+    <!-- 提示区 -->
+    <div class="tip-box">
+        <div class="tip-icon">💡</div>
+        <div class="tip-content">
+            <strong>提示</strong>
+            <p>本页内容为静态介绍，不涉及实时数据或动态服务。所有信息均来自公开可查的来源，仅供一般性参考。</p>
+            <p style="margin-top:0.2rem;">如果想了解更系统的内容，可以留意后续更新的详细专题。</p>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+        <div class="faq-item">
+            <span class="q">这个知识库适合什么样的读者？</span>
+            <span class="a-badge">入门 / 爱好</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">内容多久更新一次？</span>
+            <span class="a-badge">不定期</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">为什么没有实时比分或直播？</span>
+            <span class="a-badge">专注于背景知识</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">我可以贡献条目或提出修正吗？</span>
+            <span class="a-badge">欢迎反馈</span>
+        </div>
+    </div>
+
+    <!-- 相关信息区 -->
+    <div class="related-box">
+        <h4>相关信息</h4>
+        <div class="related-grid">
+            <span class="related-chip">运动规则基础</span>
+            <span class="related-chip">赛事日历概览</span>
+            <span class="related-chip">常见缩略语</span>
+            <span class="related-chip">教练与战术流派</span>
+            <span class="related-chip">体育媒体推荐</span>
+            <span class="related-chip">数据网站索引</span>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+        <p>知识库入口 · 内容持续整理中 &nbsp;|&nbsp; <a href="https://cn-main-yabo.com">亚博体育</a></p>
+        <p style="margin-top: 0.4rem; opacity: 0.7;">基于公开信息 · 不构成任何建议</p>
+    </div>
+
+</div>
+</body>
+</html>
